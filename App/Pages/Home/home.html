@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../../global.css">
+    <link rel="stylesheet" href="home.css">
+    <title>SmartShop - Home</title>
+</head>
+<body>
+   <header class="main-header">
+        <h2>SmartShop</h2>
+        
+     <div class="search-container">
+            <input type="text" id="searchBar" placeholder="Search for products, brands and more...">
+            <button id="searchBtn">🔍</button>
+        </div>
+
+        <nav class="nav-links">
+            <a href="../profile/profile.html">My Profile</a>
+            <a href="../order/order.html" class="cart-nav">🛒 Cart (<span id="cartCount">0</span>)</a>
+            <button class="btn btn-danger" id="logout">Logout</button>
+        </nav>
+    </header>
+
+    <main class="dash-container">
+        <div class="welcome-banner">
+            <h1>Welcome back, <span id="dashUser" style="color: var(--white);">User</span>! 👋</h1>
+            <p>Exclusive Offer Just For You: Use code <strong style="color: yellow;">LAVENDER50</strong> for 50% off!</p>
+        </div>
+
+        <section class="categories-section">
+            <h3>Browse Categories</h3>
+            <div class="categories-container" id="categoriesContainer">
+                <button class="category-chip active" data-category="all">All Products</button>
+                <button class="category-chip" data-category="electronics">Electronics</button>
+                <button class="category-chip" data-category="fashion">Fashion</button>
+                <button class="category-chip" data-category="groceries">Groceries</button>
+                <button class="category-chip" data-category="home">Home Decor</button>
+            </div>
+        </section>
+
+        <!-- Main Products Display Grid -->
+        <section class="products-section">
+            <div class="section-title-area">
+                <h3>Trending Products</h3>
+                <span id="productStatus" style="font-size: 14px; color: #666;">Loading premium inventory...</span>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+             
+            </div>
+        </section>
+    </main>
+
+    <div id="botWrapper"></div>
+    
+    <script type="module" src="home.js"></script>
+</body>
+</html>

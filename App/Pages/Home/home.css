@@ -1,0 +1,97 @@
+/* Dashboard Wrapper Layout */
+.dash-container { padding: 30px 5%; }
+
+/* Welcome Banner */
+.welcome-banner {
+    background: linear-gradient(135deg, var(--primary-lavender), var(--dark-lavender));
+    color: white;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(94, 53, 177, 0.1);
+}
+.welcome-banner h1 { margin: 0; font-size: 24px; }
+.welcome-banner p { margin: 8px 0 0; opacity: 0.9; font-size: 14px; }
+
+/* Header Search Bar Configuration */
+.search-container {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 25px;
+    padding: 2px 10px;
+    width: 40%;
+    max-width: 500px;
+}
+.search-container input {
+    border: none;
+    outline: none;
+    padding: 8px 12px;
+    width: 100%;
+    font-size: 14px;
+    border-radius: 25px;
+}
+.search-container button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+/* Category Chips Styles */
+.categories-section { margin-bottom: 30px; }
+.categories-section h3, .products-section h3 { margin-top: 0; margin-bottom: 15px; color: var(--dark-lavender); }
+.categories-container { display: flex; gap: 12px; flex-wrap: wrap; }
+.category-chip {
+    background: white;
+    border: 1.5px solid var(--primary-lavender);
+    color: var(--dark-lavender);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.category-chip:hover, .category-chip.active {
+    background: var(--primary-lavender);
+    color: white;
+}
+
+/* Products Section & Grid Layout */
+.section-title-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+/* Individual Product Card Styling */
+.product-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+    border: 1px solid rgba(155, 109, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(94, 53, 177, 0.08);
+}
+.product-img-box {
+     height: 180px;
+    width: 85%;
+    margin-left: 7%;
+}
+.product-info { padding: 15px; flex: 1; display: flex; flex-direction: column; }
+.product-category { font-size: 11px; text-transform: uppercase; color: #999; font-weight: 600; margin-bottom: 5px; }
+.product-title { font-size: 15px; font-weight: 600; margin: 0 0 10px 0; color: #333; }
+.product-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+.product-price { font-size: 16px; font-weight: 700; color: var(--dark-lavender); }
+
+/* Cart Nav Badge Styling */
+.cart-nav { font-weight: 600; background: rgba(255,255,255,0.15); padding: 6px 12px; border-radius: 20px; }

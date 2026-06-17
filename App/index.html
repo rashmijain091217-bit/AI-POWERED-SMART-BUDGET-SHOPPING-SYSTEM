@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redirecting Gateway...</title>
+</head>
+<body>
+    <script type="module">
+        import { Auth } from './auth.js';
+        const session = Auth.getUser();
+        if (session) {
+            if (session.role === 'admin') window.location.href = './Pages/admin/admin.html';
+            else window.location.href = './Pages/Home/home.html';
+        } else {
+            window.location.href = './Pages/Login/Login.html';
+        }
+    </script>
+</body>
+</html>

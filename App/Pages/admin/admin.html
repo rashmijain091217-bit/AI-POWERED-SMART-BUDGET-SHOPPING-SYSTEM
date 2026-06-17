@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../../global.css">
+    <link rel="stylesheet" href="admin.css">
+    <title>Admin Command Center</title>
+</head>
+<body>
+    <div class="admin-view">
+        <aside class="sidebar-menu">
+            <h2>Admin Master</h2>
+            <a href="#" class="active">🛡️ Overview</a>
+            <a href="../Home/home.html">🧑‍💻 User View</a>
+            <button class="btn btn-danger" id="logout" style="margin-top: auto;">System Shutdown</button>
+        </aside>
+        <main class="panel-body">
+            <h2>System Control Panel</h2>
+            <div class="stat-boxes">
+                <div class="box"><h4>Total Revenue</h4><p>₹45,820</p></div>
+                <div class="box"><h4>Server Status</h4><p style="color:var(--bot-green)">Online</p></div>
+            </div>
+        </main>
+    </div>
+    <div id="botWrapper"></div>
+    <script type="module" src="admin.js"></script>
+</body>
+</html>

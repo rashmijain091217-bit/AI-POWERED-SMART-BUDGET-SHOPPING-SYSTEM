@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../../global.css">
+    <title>My Profile Settings</title>
+    <style>
+        /* Orders Section ke liye basic styling */
+        .orders-section {
+            max-width: 600px;
+            margin: 20px auto 50px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.02);
+        }
+        .order-card {
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: #fefefe;
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #777;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .order-total {
+            text-align: right;
+            font-weight: bold;
+            margin-top: 10px;
+            color: var(--dark-lavender);
+        }
+        .status-badge {
+            background: #ffeeba;
+            color: #856404;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <header class="main-header">
+        <h2>Settings</h2>
+        <a href="../Home/home.html" style="color:white; text-decoration:none;">💳 Dashboard</a>
+    </header>
+
+    <div style="max-width:600px; margin:50px auto 20px; background:white; padding:40px; border-radius:20px; box-shadow:0 8px 30px rgba(0,0,0,0.02)">
+        <h3 style="color:var(--dark-lavender);">Account Information</h3>
+        <hr style="border:none; border-top:1px solid #eee; margin:15px 0 25px;">
+        
+        <p style="margin:10px 0;"><strong>User ID Name:</strong> <span id="pName" style="color:var(--primary-lavender)">Guest</span></p>
+        <p style="margin:10px 0;"><strong>Security Level:</strong> <span id="pRole">Standard Tier</span></p>
+        
+        <button class="btn btn-lavender" style="margin-top:25px;" onclick="alert('Profile configurations updated!')">Save Settings</button>
+    </div>
+
+    <div class="orders-section">
+        <h3 style="color:var(--dark-lavender);">My Orders History</h3>
+        <hr style="border:none; border-top:1px solid #eee; margin:15px 0 25px;">
+        
+        <div id="ordersContainer">
+            <p style="color:#999; text-align:center;">Orders load ho rahe hain...</p>
+        </div>
+    </div>
+
+    <div id="botWrapper"></div>
+
+    <script type="module">
+        import { Auth } from '../../auth.js';
+        import { initChatbot } from '../../bot.js';
+        const user = Auth.checkAuth();
+        initChatbot();
+
+        if(user) {
+            document.getElementById('pName').innerText = user.username;
+            document.getElementById('pRole').innerText = user.role.toUpperCase() === 'ADMIN' ? 'Full Administrator Shield' : 'Verified General Buyer';
+            
+            // User login hai, toh orders fetch karein
+            fetchUserOrders();
+        }
+
+        // Backend se orders fetch karke UI par dikhane ka function
+    async function fetchUserOrders() {
+    const container = document.getElementById('ordersContainer');
+    
+    // Wahi same mock/temporary ID jo upar use ki thi
+    const mockUserId = "65f1a2b3c4d5e6f7a8b9c0d1"; 
+
+    try {
+        // URL mein userId bhej rahe hain query string ke taur par
+        const response = await fetch(`http://localhost:5000/api/orders/my-orders?userId=${mockUserId}`, { 
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        });
+
+        if (!response.ok) throw new Error('Fetch failed');
+
+        const orders = await response.json();
+
+        if (orders.length === 0) {
+            container.innerHTML = '<p style="text-align:center;">Koi order nahi mila. 🛍️</p>';
+            return;
+        }
+
+        container.innerHTML = '';
+        orders.forEach(order => {
+            const orderDate = new Date(order.createdAt).toLocaleDateString('en-IN');
+            let itemsHtml = '';
+            
+            order.items.forEach(item => {
+                itemsHtml += `
+                    <div class="order-item">
+                        <span>${item.title} (x${item.quantity || 1})</span>
+                        <span>₹${item.price}</span>
+                    </div>
+                `;
+            });
+
+            container.innerHTML += `
+                <div class="order-card">
+                    <div class="order-header">
+                        <span><strong>Order ID:</strong> ...${order._id.slice(-6)}</span>
+                        <span><strong>Date:</strong> ${orderDate}</span>
+                        <span class="status-badge">${order.status || 'Pending'}</span>
+                    </div>
+                    <div class="order-items-list">${itemsHtml}</div>
+                    <div class="order-total">Total: ₹${order.totalAmount.toLocaleString('en-IN')}</div>
+                </div>
+            `;
+        });
+
+    } catch (error) {
+        console.error(error);
+        container.innerHTML = '<p style="color:red; text-align:center;">Error loading orders.</p>';
+    }
+}
+    </script>
+</body>
+</html>
